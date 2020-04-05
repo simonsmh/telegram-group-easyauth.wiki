@@ -29,7 +29,7 @@ items:
         - env: 
           - name: CONFIG
             value: config.yml
-          image: registry.cloud.okteto.net/deploy-simonsmh/telegram-group-easyauth:stable
+          image: simonsmh/telegram-group-easyauth:latest
           imagePullPolicy: Always
           name: telegram-group-easyauth-config
           volumeMounts:
@@ -98,7 +98,7 @@ items:
         - env: 
           - name: CONFIG
             value: config.yml
-          image: registry.cloud.okteto.net/deploy-simonsmh/telegram-group-easyauth:stable
+          image: simonsmh/telegram-group-easyauth:latest
           imagePullPolicy: Always
           name: telegram-group-easyauth-mea
           volumeMounts:
