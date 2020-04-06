@@ -34,10 +34,7 @@ items:
           name: telegram-group-easyauth-config
           volumeMounts:
           - mountPath: /mnt
-            name: config-dir
-          - mountPath: /mnt/config.yml
-            name: config
-            subPath: config.yml
+            name: telegram-group-easyauth-config-dir
           resources: 
             requests:
               cpu: "1"
@@ -45,17 +42,27 @@ items:
             limits:
               cpu: "1"
               memory: "1.5Gi"
+        initContainers:
+        - name: config-copy
+          image: python:3-slim
+          command: ["sh", "-c", "cp /config/config.yml /mnt/"]
+          volumeMounts:
+          - mountPath: /mnt
+            name: telegram-group-easyauth-config-dir
+          - mountPath: /config/config.yml
+            name: config
+            subPath: config.yml
         volumes:
-        - name: config-dir
+        - name: telegram-group-easyauth-config-dir
           persistentVolumeClaim:
-            claimName: config-dir
+            claimName: telegram-group-easyauth-config-dir
         - name: config
           configMap:
             name: telegram-group-easyauth-config
 - apiVersion: v1
   kind: PersistentVolumeClaim
   metadata:
-    name: config-dir
+    name: telegram-group-easyauth-config-dir
   spec:
     accessModes:
       - ReadWriteOnce
@@ -103,10 +110,7 @@ items:
           name: telegram-group-easyauth-mea
           volumeMounts:
           - mountPath: /mnt
-            name: config-dir-mea
-          - mountPath: /mnt/config.yml
-            name: config
-            subPath: mea.yml
+            name: telegram-group-easyauth-mea-dir
           resources: 
             requests:
               cpu: "1"
@@ -114,17 +118,27 @@ items:
             limits:
               cpu: "1"
               memory: "1.5Gi"
+        initContainers:
+        - name: config-copy
+          image: python:3-slim
+          command: ["sh", "-c", "cp /config/config.yml /mnt/"]
+          volumeMounts:
+          - mountPath: /mnt
+            name: telegram-group-easyauth-mea-dir
+          - mountPath: /config/config.yml
+            name: config
+            subPath: mea.yml
         volumes:
-        - name: config-dir-mea
+        - name: telegram-group-easyauth-mea-dir
           persistentVolumeClaim:
-            claimName: config-dir
+            claimName: telegram-group-easyauth-mea-dir
         - name: config
           configMap:
             name: telegram-group-easyauth-config
 - apiVersion: v1
   kind: PersistentVolumeClaim
   metadata:
-    name: config-dir-mea
+    name: telegram-group-easyauth-mea-dir
   spec:
     accessModes:
       - ReadWriteOnce
