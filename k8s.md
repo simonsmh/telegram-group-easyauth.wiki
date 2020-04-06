@@ -17,6 +17,8 @@ items:
   metadata:
     name: telegram-group-easyauth-config
   spec:
+    strategy:
+      type: Recreate
     selector:
       matchLabels:
         dev.okteto.com/container: telegram-group-easyauth-config
@@ -45,7 +47,7 @@ items:
         initContainers:
         - name: config-copy
           image: python:3-slim
-          command: ["sh", "-c", "cp /config/config.yml /mnt/"]
+          command: ["sh", "-c", "cp -n /config/config.yml /mnt/"]
           volumeMounts:
           - mountPath: /mnt
             name: telegram-group-easyauth-config-dir
@@ -93,6 +95,8 @@ items:
   metadata:
     name: telegram-group-easyauth-mea
   spec:
+    strategy:
+      type: Recreate
     selector:
       matchLabels:
         dev.okteto.com/container: telegram-group-easyauth-mea
@@ -121,7 +125,7 @@ items:
         initContainers:
         - name: config-copy
           image: python:3-slim
-          command: ["sh", "-c", "cp /config/config.yml /mnt/"]
+          command: ["sh", "-c", "cp -n /config/config.yml /mnt/"]
           volumeMounts:
           - mountPath: /mnt
             name: telegram-group-easyauth-mea-dir
